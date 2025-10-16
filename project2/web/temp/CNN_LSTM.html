@@ -1,0 +1,86 @@
+<div class="row py-5 justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <h1 class="text-center mb-5">{{title}}</h1>
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane"
+                    type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">손실 그래프</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane"
+                    type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">실제예측그래프</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-tab-pane"
+                    type="button" role="tab" aria-controls="contact-tab-pane" aria-selected="false">미세먼지예측</button>
+            </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab"
+                tabindex="0">
+                <img src="/CNN_LSTM/graph1" width="100%">
+            </div>
+            <div class="tab-pane fade" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
+                <img src="/CNN_LSTM/graph2" width="100%">
+            </div>
+            <div class="tab-pane fade py-3" id="contact-tab-pane" role="tabpanel" aria-labelledby="contact-tab"
+                tabindex="0">
+                <div class="row justify-content-center">
+                    <form class="col-12 col-md-6 mb-3" name="frm">
+                        <div class="input-group, py-3">
+                            <input placeholder="pm1" class="form-control" name="pm1">
+                            <input placeholder="pm2" class="form-control" name="pm2">
+                            <input placeholder="pm3" class="form-control" name="pm3">
+                            <input placeholder="PM4" class="form-control" name="pm4">
+                            <input placeholder="PM5" class="form-control" name="pm5">
+                            <button style="float: right;" class="btn btn-success mt-3">미세먼지예측</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(frm).on("submit", function (e) {
+        e.preventDefault();
+        const pm1 = $(frm.pm1).val();
+        const pm2 = $(frm.pm2).val();
+        const pm3 = $(frm.pm3).val();
+        const pm4 = $(frm.pm4).val();
+        const pm5 = $(frm.pm5).val();
+        if (pm1 == "") {
+            $('#box').modal('show');
+            $("#box .modal-body").html("pm1를 입력하세요!");
+            $(frm.pm1).focus();
+        } else if (pm2 == "") {
+            $('#box').modal('show');
+            $("#box .modal-body").html("pm2를 입력하세요!");
+            $(frm.pm2).focus();
+        } else if (pm3 == "") {
+            $('#box').modal('show');
+            $("#box .modal-body").html("pm3를 입력하세요!");
+            $(frm.pm3).focus();
+        } else if (pm4 == "") {
+            $('#box').modal('show');
+            $("#box .modal-body").html("pm4를 입력하세요!");
+            $(frm.pm4).focus();
+        } else if (pm5 == "") {
+            $('#box').modal('show');
+            $("#box .modal-body").html("pm5를 입력하세요!");
+            $(frm.pm5).focus();
+        }
+        else {
+            $.ajax({
+                type: "get",
+                url: "/CNN_LSTM/predict",
+                data: { pm1, pm2, pm3, pm4, pm5 },
+                success: function (data) {
+                    str = (`미세먼지농도: <span>${data}</span>(㎍/㎥)`);
+                    $('#box').modal('show');
+                    $("#box .modal-body").html(str);
+                }
+            })
+        }
+    })
+</script>

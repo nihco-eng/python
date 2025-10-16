@@ -1,0 +1,72 @@
+<div class="row py-5 justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <h1 class="text-center mb-5">{{title}}</h1>
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane"
+                    type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">미세먼지예측</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane"
+                    type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">그래프예측</button>
+            </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active py-3" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab"
+                tabindex="0">
+                <div class="row justify-content-center">
+                    <form class="col-12 col-md-6 mb-3" name="frm">
+                        <div class="input-group, py-3">
+                            <input placeholder="NO2" class="form-control" name="NO2">
+                            <input placeholder="CO" class="form-control" name="CO">
+                            <input placeholder="SO2" class="form-control" name="SO2">
+                            <input placeholder="PM25" class="form-control" name="PM25">
+                            <button style="float: right;" class="btn btn-success mt-3">미세먼지예측</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
+                <img src="/multi/graph" width="100%">
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(frm).on("submit", function (e) {
+        e.preventDefault();
+        const NO2 = $(frm.NO2).val();
+        const CO = $(frm.CO).val();
+        const SO2 = $(frm.SO2).val();
+        const PM25 = $(frm.PM25).val();
+        if (NO2 == "") {
+            $('#box').modal('show');
+            $("#box .modal-body").html("NO2를 입력하세요!");
+            $(frm.NO2).focus();
+        } else if (CO == "") {
+            $('#box').modal('show');
+            $("#box .modal-body").html("CO를 입력하세요!");
+            $(frm.CO).focus();
+        } else if (SO2 == "") {
+            $('#box').modal('show');
+            $("#box .modal-body").html("SO2를 입력하세요!");
+            $(frm.SO2).focus();
+        } else if (PM25 == "") {
+            $('#box').modal('show');
+            $("#box .modal-body").html("PM25를 입력하세요!");
+            $(frm.PM25).focus();
+        }
+        else {
+            $.ajax({
+                type: "get",
+                url: "/multi/predict",
+                data: { NO2, CO, SO2, PM25 },
+                success: function (data) {
+                    str = (`미세먼지농도: <span>${data}</span>(㎍/㎥)`);
+                    $('#box').modal('show');
+                    $("#box .modal-body").html(str);
+                }
+            })
+        }
+    })
+</script>

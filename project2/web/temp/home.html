@@ -1,0 +1,36 @@
+<div class="my-5">
+    <h1 class="text-center mb-5">{{title}}</h1>
+    <div class="row">
+        {%include 'tab.html'%}
+    </div>
+</div>
+<script>
+    function getData() {
+        $.ajax({
+            type: "get",
+            url: "/data1",
+            data: { page, size },
+            success: function (data) {
+                $("#data").html(data.table)
+                last = Math.ceil(data.total /size);
+                $("#page").html(`${page}/${last}`);
+                if (page == 1 || page == 0) $("#prev").attr("disabled", true);
+                else $("#prev").attr("disabled", false);
+                if (page == last) $("#next").attr("disabled", true);
+                else $("#next").attr("disabled", false);
+            }
+        });
+    }
+
+    let page = 1;
+    let size = 5;
+    $("#next").on("click", function () {
+        page += 1;
+        getData();
+    });
+
+    $("#prev").on("click", function () {
+        page -= 1;
+        getData();
+    });
+</script>

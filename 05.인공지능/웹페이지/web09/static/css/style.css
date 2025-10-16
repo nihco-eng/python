@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
+#box span {
+    color:red
+}
+
+* {
+    font-family: "Noto Sans KR", sans-serif;
+}
+
+
+#box .modal-body{
+    font-size: 20px;
+    color: green;
+}
+
+
+table.dataframe th, td{
+    text-align: center;
+    vertical-align: middle;
+}
+
+.title {
+    font-size: 12px;
+}
+
+#result img {
+    cursor: pointer;
+}
+
+.description {
+    cursor : pointer;
+}
